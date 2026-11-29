@@ -9,4 +9,8 @@ drafts/
 design/
 
 # Claude Code
-.claude/
+# Claude Code（個人用だけを除外。settings.json・skills などはコミットする。2026-11 整理）
+.claude/settings.local.json
+.claude/worktrees/
+.claude/scheduled_tasks.lock
+CLAUDE.local.md
