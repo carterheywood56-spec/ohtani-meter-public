@@ -17,8 +17,9 @@ GitHub Pages 等で公開される 4 ページ構成：
 ## 編集方針
 
 - **中身の差し替え**（数値・指標数・期間・文章）：このディレクトリで直接編集
-- **デザインの刷新**（レイアウト・配色・構成変更）：`../ohtani-meter-design-lab/` で先に試作し確定後に反映
-- スコア計算ロジック・基準値の正本は `../ohtani-meter/docs/decisions.md`。数値更新の前に本体スクリプトを実行して最新値を確認すること
+- **デザインの刷新**（レイアウト・配色・構成変更）：`../../ohtani-meter-design-lab/` で先に試作し確定後に反映
+- スコア計算ロジック・基準値の正本は `../docs/decisions.md`。数値更新の前に本体スクリプト（`../scripts/compute_sprint4b_rolling.py`）を実行して最新値を確認すること
+- `design/index-design.html` は比較用の原本なので編集しない。改善版・バリエーションは別のファイル名（例：`index-design-v5-xxx.html`）で保存し、指定がなければ着手前に保存するファイル名を確かめる
 
 ## フロントエンド規約
 
@@ -30,7 +31,7 @@ GitHub Pages 等で公開される 4 ページ構成：
 
 ## Git 運用
 
-- このディレクトリは独立した Git リポジトリ
-- コミット・プッシュは明示的に依頼された場合のみ実行する（下記例外を除く）
-- **例外**: `ohtani-meter/scripts/ohtani_daily.sh` 経由の `daily.html` 自動更新コミットは許可。ただし push はユーザー確認後に実施する
+- このディレクトリは独立した Git リポジトリ（親 `hobby/ohtani-meter/` の `.gitignore` で除外）
+- コミットは上位 CLAUDE.md のとおり。push は公開に直結するため、毎回ユーザーの確認を取る（下記例外を除く）
+- **例外**: `../scripts/ohtani_daily.sh` による `daily.html` の自動 commit と push は確認不要（2026-08-11 決定。親 `hobby/ohtani-meter/CLAUDE.md` と同じ）。daily.html 以外の push は確認が要る
 - 最終更新日は `index.html` の `<div class="hero-meta">` 内に手動記載
